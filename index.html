@@ -27,32 +27,37 @@
       gap: 16px; padding: 12px 24px; flex-wrap: wrap;
     }
     .brand { font-weight: 800; color: var(--azul); font-size: 1.05rem; }
-    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.92rem; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
     nav a:hover { color: var(--azul); }
 
     /* Secciones */
-    section { padding: 64px 24px; }
+    section { padding: 60px 24px; }
     .container { max-width: 1080px; margin: 0 auto; }
     .hero {
       background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
-      color: #fff; text-align: center; padding: 88px 24px;
+      color: #fff; text-align: center; padding: 84px 24px;
     }
     .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
-    .hero p { max-width: 660px; margin: 0 auto 24px; opacity: 0.92; }
+    .hero p { max-width: 680px; margin: 0 auto 24px; opacity: 0.92; }
     .btn {
       display: inline-block; padding: 12px 22px; border-radius: 6px;
       font-weight: 700; background: var(--naranja); color: #fff; border: 0; cursor: pointer;
     }
     .btn-claro { background: #fff; color: var(--azul-oscuro); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; align-items: start; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
     .card {
       background: #fff; color: var(--texto); border-radius: 10px;
       padding: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.08);
     }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill { background: var(--gris-claro); color: var(--azul-oscuro); padding: 5px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+
     .stats { background: var(--azul); color: #fff; text-align: center; }
-    .stats .num { font-size: 2.2rem; font-weight: 800; }
+    .stats .num { font-size: 2rem; font-weight: 800; }
+    .note-box { background: #fff7ed; border-left: 4px solid var(--naranja); padding: 16px 18px; border-radius: 6px; margin-top: 20px; font-size: 0.92rem; }
 
     /* Franjas de producto tipo recorrido */
     .band-azul { background: var(--azul-oscuro); color: #fff; }
@@ -85,6 +90,7 @@
     <nav>
       <a href="#nosotros">Quiénes somos</a>
       <a href="#numeros">En números</a>
+      <a href="#ciencia">Ciencia</a>
       <a href="#productos">Productos</a>
       <a href="#negocio">Oportunidad</a>
       <a href="#contacto">Contacto</a>
@@ -104,6 +110,11 @@
       <div>
         <h2>Sobre el enfoque</h2>
         <p>Resumen breve de respaldo, presencia regional y cómo orientamos tanto a quien busca consumo diario como a quien quiere armar equipo.</p>
+        <div class="pill-row">
+          <span class="pill">MX</span><span class="pill">US</span><span class="pill">CA</span>
+          <span class="pill">CO</span><span class="pill">PE</span><span class="pill">GT</span>
+          <span class="pill">EC</span><span class="pill">ES</span><span class="pill">GB</span>
+        </div>
       </div>
       <div class="card">
         <strong>Sedes / Presencia de referencia</strong>
@@ -113,17 +124,31 @@
   </section>
 
   <section id="numeros" class="stats">
-    <div class="container grid-3">
+    <div class="container grid-4">
       <div><div class="num">+45</div><div>Años de investigación</div></div>
-      <div><div class="num">14+</div><div>Mercados de referencia</div></div>
-      <div><div class="num">1 a 1</div><div>Acompañamiento directo</div></div>
+      <div><div class="num">+430M</div><div>Sobres / unidades de referencia</div></div>
+      <div><div class="num">78</div><div>Patentes / registros citados</div></div>
+      <div><div class="num">+400</div><div>Publicaciones / artículos de referencia</div></div>
+    </div>
+  </section>
+
+  <section id="ciencia" class="band-gris">
+    <div class="container grid-2">
+      <div class="card">
+        <h2>Glutatión y respaldo científico</h2>
+        <p>Bloque inspirado en la sección científica del video: explica de forma sencilla el papel del glutatión celular, la colaboración académica y las guías de consulta.</p>
+      </div>
+      <div class="card">
+        <h3>Enfoque en deporte y comunidad</h3>
+        <p>Espacio para destacar perfiles atléticos, embajadores y testimonios verificables (reemplaza nombres y fotos por material autorizado).</p>
+      </div>
     </div>
   </section>
 
   <section id="productos" class="band-azul">
     <div class="container grid-2">
       <div>
-        <h2>Línea base (ejemplo: Immunocal)</h2>
+        <h2>Immunocal (Línea base)</h2>
         <p>Enfoque principal, presentación y para quién tiene sentido dentro de una rutina diaria.</p>
         <a class="btn" href="#contacto">Pedir ficha por WhatsApp</a>
       </div>
@@ -137,38 +162,38 @@
   <section class="band-naranja">
     <div class="container grid-2">
       <div>
-        <h2>Línea cognitiva / cardiovascular</h2>
-        <p>Bloque de color contrastante para separar beneficios sin saturar la pantalla.</p>
+        <h2>Immunocal Platinum (CMP)</h2>
+        <p>Variante enfocada en continuidad y soporte adicional dentro de esquemas de bienestar.</p>
       </div>
-      <div class="card"><h3>Uso sugerido</h3><p>Complemento dentro de hábitos constantes.</p></div>
+      <div class="card"><h3>Diferenciador</h3><p>Combina la base con componentes complementarios indicados en su ficha.</p></div>
     </div>
   </section>
 
   <section class="band-rojo">
     <div class="container grid-2">
       <div>
-        <h2>Línea rendimiento / recuperación</h2>
-        <p>Ideal para rutinas físicas exigentes o entrenamientos frecuentes.</p>
+        <h2>Immunocal Sport &amp; rendimiento</h2>
+        <p>Orientado a rutinas físicas exigentes, recuperación y preparación previa o posterior.</p>
       </div>
-      <div class="card"><h3>Enfoque</h3><p>Soporte práctico antes o después de entrenar.</p></div>
+      <div class="card"><h3>Enfoque</h3><p>Soporte práctico para entrenamientos frecuentes.</p></div>
     </div>
   </section>
 
   <section class="band-cafe">
     <div class="container grid-2">
       <div>
-        <h2>Bebidas y rutina diaria</h2>
-        <p>Opciones fáciles de integrar sin cambiar toda la dinámica del día.</p>
+        <h2>Omega Gen V y rutina diaria</h2>
+        <p>Bloque para salud cardiovascular, función cognitiva y hábitos fáciles de sostener.</p>
       </div>
-      <div class="card"><h3>Formato</h3><p>Preparación rápida y porciones medidas.</p></div>
+      <div class="card"><h3>Formato</h3><p>Cápsulas o porciones medidas para integrar sin fricción.</p></div>
     </div>
   </section>
 
   <section class="band-verde">
     <div class="container grid-2">
       <div>
-        <h2>Optimización y complementos</h2>
-        <p>Cierre del catálogo con llamadas a acción uniformes.</p>
+        <h2>Immunocal Optimizer y complementos</h2>
+        <p>Cierre del catálogo con beneficios clave y llamadas a acción uniformes.</p>
       </div>
       <div class="card"><h3>Siguiente paso</h3><p>Resuelve dudas de compatibilidad antes de elegir.</p></div>
     </div>
@@ -178,6 +203,14 @@
     <div class="container" style="text-align:center;">
       <h2>Empieza tu proyecto hoy</h2>
       <p>Déjame tus datos o pásate directo a WhatsApp para enviarte el resumen.</p>
+      <div class="grid-3" style="text-align:left; margin-top:20px;">
+        <div class="card"><strong>Sin oficina fija</strong><p>Opera tu prospección desde celular o PC.</p></div>
+        <div class="card"><strong>Acompañamiento</strong><p>Guión simple para filtrar dudas sin presión.</p></div>
+        <div class="card"><strong>Ruta directa</strong><p>Envía el resumen por WhatsApp en un clic.</p></div>
+      </div>
+      <div class="note-box" style="text-align:left;">
+        <strong>Declaración de ingresos:</strong> Los ejemplos o metas comentadas no garantizan ganancias; los resultados dependen del esfuerzo, constancia y normativas vigentes.
+      </div>
       <form id="leadForm">
         <input type="text" id="nombre" placeholder="Tu nombre" required />
         <input type="text" id="pais" placeholder="País de residencia" required />
