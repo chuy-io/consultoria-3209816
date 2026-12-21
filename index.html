@@ -16,6 +16,7 @@
       --gris-claro: #f4f6f9;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, sans-serif; color: var(--texto); line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
 
@@ -31,7 +32,7 @@
     nav a:hover { color: var(--azul); }
 
     /* Secciones */
-    section { padding: 60px 24px; }
+    section { padding: 60px 24px; scroll-margin-top: 64px; }
     .container { max-width: 1080px; margin: 0 auto; }
     .hero {
       background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
@@ -57,7 +58,53 @@
 
     .stats { background: var(--azul); color: #fff; text-align: center; }
     .stats .num { font-size: 2rem; font-weight: 800; }
+    .stats-sub { margin-top: 16px; font-size: 0.92rem; opacity: 0.94; }
     .note-box { background: #fff7ed; border-left: 4px solid var(--naranja); padding: 16px 18px; border-radius: 6px; margin-top: 20px; font-size: 0.92rem; }
+
+    /* Ciencia del glutatión e historia */
+    .ciencia-bloque { margin-top: 24px; }
+    .ciencia-bloque h3 { font-size: 1.3rem; color: var(--azul-oscuro); margin-bottom: 10px; }
+    .bar-row { margin-top: 12px; display: grid; gap: 10px; }
+    .bar-item span { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { background: #e5e7eb; border-radius: 999px; height: 12px; overflow: hidden; }
+    .bar-fill-a { width: 92%; height: 100%; background: var(--azul); }
+    .bar-fill-b { width: 42%; height: 100%; background: #94a3b8; }
+    .hallazgo-num { font-size: 1.6rem; font-weight: 800; color: var(--azul); margin-bottom: 6px; }
+    .timeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .cisteina-box {
+      margin-top: 24px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    .cisteina-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .cisteina-col { background: var(--gris-claro); border-radius: 8px; padding: 14px; }
+    .cisteina-col strong { display: block; color: var(--azul-oscuro); margin-bottom: 6px; }
+    .cisteina-col p { font-size: 0.9rem; color: #374151; }
+    .badge-sello {
+      display: inline-block; font-size: 0.78rem; font-weight: 800;
+      color: var(--azul); background: #e0f2fe; padding: 4px 8px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .promesa-banner {
+      margin-top: 24px;
+      background: var(--azul-oscuro);
+      color: #fff;
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    /* Patentes */
+    .patentes-wrap { margin-top: 28px; }
+    .patentes-wrap h3 { font-size: 1.35rem; color: var(--azul-oscuro); margin-bottom: 8px; }
+    .patentes-wrap > p { color: #374151; margin-bottom: 16px; }
+    .patente-card p { font-size: 0.92rem; margin-bottom: 10px; }
+    .patente-code { font-size: 0.8rem; font-weight: 800; color: var(--azul); }
+
+    /* Encabezado de catálogo */
+    .catalogo-head { padding: 48px 24px 16px; background: var(--gris-claro); text-align: center; scroll-margin-top: 64px; }
+    .catalogo-head h2 { color: var(--azul-oscuro); font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 6px; }
+    .catalogo-head p { color: #4b5563; max-width: 680px; margin: 0 auto; }
 
     /* Franjas de producto tipo recorrido */
     .band-azul { background: var(--azul-oscuro); color: #fff; }
@@ -80,7 +127,7 @@
     .float-call { left: 18px; background: var(--azul); }
     .float-wa { right: 18px; background: #16a34a; }
 
-    footer { background: #111827; color: #cbd5e1; padding: 36px 24px; font-size: 0.88rem; }
+    footer { background: #111827; color: #cbd5e1; padding: 36px 24px 84px; font-size: 0.88rem; }
   </style>
 </head>
 <body>
@@ -99,8 +146,8 @@
 
   <section class="hero">
     <div class="container">
-      <h1>Bienestar claro y proyecto digital a tu ritmo</h1>
-      <p>Información directa, acompañamiento 1 a 1 y ruta inmediata por WhatsApp sin vueltas.</p>
+      <h1>Curiosidad científica que llevó al descubrimiento</h1>
+      <p>Mientras que el bienestar moderno se ha centrado en aliviar síntomas, fuimos directamente a la fuente. Información clara, acompañamiento 1 a 1 y ruta inmediata por WhatsApp.</p>
       <a class="btn btn-claro" href="#negocio">Ver cómo funciona</a>
     </div>
   </section>
@@ -108,8 +155,8 @@
   <section id="nosotros">
     <div class="container grid-2">
       <div>
-        <h2>Sobre el enfoque</h2>
-        <p>Resumen breve de respaldo, presencia regional y cómo orientamos tanto a quien busca consumo diario como a quien quiere armar equipo.</p>
+        <h2>El centro de todo · Sobre el enfoque</h2>
+        <p>Cuando los niveles de glutatión son altos, alimenta tu energía, te mantiene resistente y ayuda a tu cuerpo a sanar. Cuando son bajos, tu salud se vuelve vulnerable; su producción natural empieza a disminuir en tus 30 años.</p>
         <div class="pill-row">
           <span class="pill">MX</span><span class="pill">US</span><span class="pill">CA</span>
           <span class="pill">CO</span><span class="pill">PE</span><span class="pill">GT</span>
@@ -117,44 +164,199 @@
         </div>
       </div>
       <div class="card">
-        <strong>Sedes / Presencia de referencia</strong>
-        <p>Houston · Montreal · Ciudad de México (ajusta a los datos oficiales que quieras mostrar).</p>
+        <strong>El problema del que nadie habla</strong>
+        <p>La caída natural del glutatión se acelera con: Enfermedad · Estrés crónico · Toxinas · Malos hábitos. Immunotec trabaja con tu cuerpo para alimentar la molécula que lo alimenta.</p>
       </div>
     </div>
   </section>
 
   <section id="numeros" class="stats">
-    <div class="container grid-4">
-      <div><div class="num">+45</div><div>Años de investigación</div></div>
-      <div><div class="num">+430M</div><div>Sobres / unidades de referencia</div></div>
-      <div><div class="num">78</div><div>Patentes / registros citados</div></div>
-      <div><div class="num">+400</div><div>Publicaciones / artículos de referencia</div></div>
+    <div class="container">
+      <div class="grid-4">
+        <div><div class="num">45+</div><div>Años de investigación</div></div>
+        <div><div class="num">125+</div><div>Socios de investigación médica</div></div>
+        <div><div class="num">100+</div><div>Estudios clínicos publicados</div></div>
+        <div><div class="num">81</div><div>Patentes mundiales</div></div>
+      </div>
+      <p class="stats-sub">
+        <strong>La ciencia de vivir mejor™:</strong> Más de 45 años de investigación han dado forma a la comprensión global del glutatión; Immunocal sigue siendo el precursor más investigado, publicado, probado y revisado por pares.
+      </p>
     </div>
   </section>
 
   <section id="ciencia" class="band-gris">
-    <div class="container grid-2">
-      <div class="card">
-        <h2>Glutatión y respaldo científico</h2>
-        <p>Bloque inspirado en la sección científica del video: explica de forma sencilla el papel del glutatión celular, la colaboración académica y las guías de consulta.</p>
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Verificación de datos = verdadero</h2>
+          <p>Cada estudio detrás de nuestra formulación está abierto para que lo explores: décadas de investigación publicada, ensayos clínicos, publicaciones científicas y estudios revisados por pares (incluyendo referencias como la Dra. Karen Kurzer, PhD, Directora de Ciencia e Innovación).</p>
+          <div class="bar-row">
+            <div class="bar-item">
+              <span>Immunocal (precursor de glutatión investigado)</span>
+              <div class="bar-track"><div class="bar-fill-a"></div></div>
+            </div>
+            <div class="bar-item">
+              <span>Proteína de suero convencional</span>
+              <div class="bar-track"><div class="bar-fill-b"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Misión de los fundadores y nuestros expertos</h3>
+          <p>Entregar fórmulas clínicamente probadas para empoderar a las personas a vivir vidas más fuertes y saludables — <strong>Mauricio Domenzain, CEO Immunotec</strong>. <strong>Nuestros expertos:</strong> equipo en salud, medicina, inmunología y deporte.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Enfoque en deporte y comunidad</h3>
-        <p>Espacio para destacar perfiles atléticos, embajadores y testimonios verificables (reemplaza nombres y fotos por material autorizado).</p>
+
+      <div class="cisteina-box">
+        <h3>Ventajas de la cisteína enlazada</h3>
+        <p style="color:#4b5563; margin-top:4px;">
+          Hay ciencia, hay suplementos y luego está Immunocal®. El glutatión solo funciona si las células pueden usarlo; la mayoría de las formas se descomponen demasiado rápido para funcionar, por eso desarrollamos nuestro propio proceso patentado.
+        </p>
+        <div class="cisteina-cols">
+          <div class="cisteina-col">
+            <strong>Disponibilidad celular alta</strong>
+            <p>El proceso patentado proporciona los precursores que las células necesitan para fabricar su propio glutatión.</p>
+          </div>
+          <div class="cisteina-col">
+            <strong>Inyecciones de liberación corta</strong>
+            <p>Evita la digestión, pasa por el tracto digestivo y genera aminoácidos temporales.</p>
+          </div>
+          <div class="cisteina-col">
+            <strong>Glutatión oral</strong>
+            <p>Se descompone durante la digestión y pocos péptidos llegan a las células.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ciencia-bloque">
+        <h3>Immunocal® · Pruebas de terceros</h3>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge-sello">Certificado clean label</span>
+            <p>Nuestros productos son analizados de forma independiente para detectar contaminantes ambientales (como metales pesados, plomo y arsénico), garantizando pureza y seguridad más allá de la etiqueta.</p>
+          </article>
+          <article class="card">
+            <span class="badge-sello">Certificado informed sport</span>
+            <p>Garantiza que cada lote sea analizado para detectar sustancias prohibidas, brindando a los atletas confianza de consumo limpio y conforme a la normativa.</p>
+          </article>
+          <article class="card">
+            <span class="badge-sello">Guía de referencia para médicos</span>
+            <p>La ciencia de Immunotec ha sido reconocida en guías médicas de referencia utilizadas por profesionales de la salud; nuestras fórmulas clínicamente estudiadas están respaldadas por evidencia.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="ciencia-bloque">
+        <h3>Libros y guías de consulta (PDR y CPS)</h3>
+        <div class="card">
+          <p>
+            En el material de difusión de Immunotec suele citarse la presencia de Immunocal en obras de consulta como el <strong>PDR</strong> (<em>Physicians' Desk Reference</em>) y el <strong>CPS</strong> (<em>Compendium of Pharmaceuticals and Specialties</em>, en Canadá).
+          </p>
+        </div>
+      </div>
+
+      <div class="ciencia-bloque">
+        <h3>Hallazgos clave (referencias del recorrido)</h3>
+        <div class="grid-4">
+          <article class="card">
+            <div class="hallazgo-num">~13%</div>
+            <p>El Dr. Larry Lands (Universidad McGill) observó hallazgos en adultos jóvenes atléticos suplementados con Immunocal.</p>
+          </article>
+          <article class="card">
+            <div class="hallazgo-num">~62%</div>
+            <p>En un estudio piloto de 12 semanas en psoriasis moderada a severa suplementada con proteína de suero.</p>
+          </article>
+          <article class="card">
+            <div class="hallazgo-num">~46</div>
+            <p>En un estudio controlado con placebo de 46 niños preescolares con TEA, Immunocal elevó niveles asociados.</p>
+          </article>
+          <article class="card">
+            <div class="hallazgo-num">~18%</div>
+            <p>En un estudio clínico controlado, la suplementación diaria mostró reducción en niveles de IgE sérica.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="ciencia-bloque">
+        <h3>Una historia de excelencia</h3>
+        <div class="timeline-grid">
+          <article class="card">
+            <strong>1965 · Surge una idea</strong>
+            <p>El Dr. Gustavo Bounous inició la investigación de apoyo nutricional posquirúrgico y en Canadá buscó qué compuestos podían afectar la curación y recuperación.</p>
+          </article>
+          <article class="card">
+            <strong>1978 · La investigación comienza</strong>
+            <p>En la Universidad McGill, el Dr. Bounous y la Dra. Patricia Kongshavn (PhD en inmunología clínica) publicaron su primer artículo sobre proteínas de suero dietéticas en la reactividad inmune.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="promesa-banner">
+        <h3 style="margin-bottom:6px;">Nuestra promesa</h3>
+        <p style="opacity:0.94;">Como líder en investigación de glutatión, nos comprometemos a crear soluciones que trabajen en armonía con tu cuerpo, hechas con ingredientes seleccionados y respaldados científicamente.</p>
+      </div>
+
+      <div class="patentes-wrap">
+        <h3>Nuestras patentes</h3>
+        <p>
+          Cada patente listada a continuación marca un avance científico, protegiendo no solo una idea,
+          sino un avance probado en cómo se desarrolla, entrega y aplica nuestra fórmula.
+        </p>
+        <div class="grid-4">
+          <article class="card patente-card">
+            <p>Composiciones y métodos para el tratamiento del trastorno del espectro autista</p>
+            <div class="patente-code">PATENTE: US201762599079P</div>
+          </article>
+          <article class="card patente-card">
+            <p>Composiciones para aumentar la resiliencia a lesiones cerebrales traumáticas</p>
+            <div class="patente-code">PATENTE: US2018037535W</div>
+          </article>
+          <article class="card patente-card">
+            <p>Uso de proteína derivada de suero rica en cisteína en pacientes que reciben quimioterapia o radioterapia para mejorar la supervivencia del paciente</p>
+            <div class="patente-code">PATENTE: US2019262401A1</div>
+          </article>
+          <article class="card patente-card">
+            <p>Composiciones terapéuticas anticancerígenas que contienen concentrado de proteína de suero</p>
+            <div class="patente-code">PATENTE: US5888552</div>
+          </article>
+          <article class="card patente-card">
+            <p>Método de tratamiento de individuos seropositivos al VIH con proteínas de suero dietéticas</p>
+            <div class="patente-code">PATENTE: US5456924</div>
+          </article>
+          <article class="card patente-card">
+            <p>El proceso para producir un concentrado de proteína de suero no desnaturalizada</p>
+            <div class="patente-code">PATENTE: US43785295A</div>
+          </article>
+          <article class="card patente-card">
+            <p>Composiciones Terapéuticas Anticancerígenas para Profilaxis o Tratamiento del Cáncer</p>
+            <div class="patente-code">PATENTE: US92934792A</div>
+          </article>
+          <article class="card patente-card">
+            <p>Composiciones para restaurar la expresión génica en trastornos neuropsiquiátricos o neurodegenerativos</p>
+            <div class="patente-code">PATENTE: US201662398892P</div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="productos" class="band-azul">
+  <div id="productos" class="catalogo-head">
+    <div class="container">
+      <h2>Línea de productos · Qué hace cada fórmula</h2>
+      <p>Resumen rápido de cada opción para ubicar cuál encaja mejor; detalles y paquetes se revisan por WhatsApp.</p>
+    </div>
+  </div>
+
+  <section class="band-azul">
     <div class="container grid-2">
       <div>
-        <h2>Immunocal (Línea base)</h2>
-        <p>Enfoque principal, presentación y para quién tiene sentido dentro de una rutina diaria.</p>
+        <h2>Immunocal · Base nutricional celular</h2>
+        <p>Suplemento proteico enfocado en aportar precursores de glutatión dentro de una rutina diaria.</p>
         <a class="btn" href="#contacto">Pedir ficha por WhatsApp</a>
       </div>
       <div class="card">
         <h3>Puntos clave</h3>
-        <p>· Respaldo documentado<br>· Versiones según objetivo<br>· Guía de uso clara</p>
+        <p>· Presentación en sobres<br>· Uso diario guiado<br>· Base de la línea</p>
       </div>
     </div>
   </section>
@@ -162,40 +364,40 @@
   <section class="band-naranja">
     <div class="container grid-2">
       <div>
-        <h2>Immunocal Platinum (CMP)</h2>
-        <p>Variante enfocada en continuidad y soporte adicional dentro de esquemas de bienestar.</p>
+        <h2>Immunocal Platinum · Continuidad y soporte</h2>
+        <p>Variante pensada para quienes ya conocen la base y buscan un refuerzo adicional en su esquema.</p>
       </div>
-      <div class="card"><h3>Diferenciador</h3><p>Combina la base con componentes complementarios indicados en su ficha.</p></div>
+      <div class="card"><h3>Qué aporta</h3><p>Integra la base con componentes complementarios indicados en su ficha.</p></div>
     </div>
   </section>
 
   <section class="band-rojo">
     <div class="container grid-2">
       <div>
-        <h2>Immunocal Sport &amp; rendimiento</h2>
-        <p>Orientado a rutinas físicas exigentes, recuperación y preparación previa o posterior.</p>
+        <h2>Immunocal Sport · Rendimiento y recuperación</h2>
+        <p>Orientado a entrenamientos exigentes, desgaste físico y organización antes o después de sesión.</p>
       </div>
-      <div class="card"><h3>Enfoque</h3><p>Soporte práctico para entrenamientos frecuentes.</p></div>
+      <div class="card"><h3>Para quién encaja</h3><p>Entrenamientos frecuentes y recuperación práctica.</p></div>
     </div>
   </section>
 
   <section class="band-cafe">
     <div class="container grid-2">
       <div>
-        <h2>Omega Gen V y rutina diaria</h2>
-        <p>Bloque para salud cardiovascular, función cognitiva y hábitos fáciles de sostener.</p>
+        <h2>Omega Gen V · Hábito cardiovascular y enfoque</h2>
+        <p>Apoyo práctico para sumar ácidos grasos a la dieta sin complicar la preparación.</p>
       </div>
-      <div class="card"><h3>Formato</h3><p>Cápsulas o porciones medidas para integrar sin fricción.</p></div>
+      <div class="card"><h3>Presentación</h3><p>Porciones medidas para sostener el hábito sin fricción.</p></div>
     </div>
   </section>
 
   <section class="band-verde">
     <div class="container grid-2">
       <div>
-        <h2>Immunocal Optimizer y complementos</h2>
-        <p>Cierre del catálogo con beneficios clave y llamadas a acción uniformes.</p>
+        <h2>Immunocal Optimizer · Complementos de rutina</h2>
+        <p>Cierre del catálogo para afinar el esquema según objetivo y compatibilidad.</p>
       </div>
-      <div class="card"><h3>Siguiente paso</h3><p>Resuelve dudas de compatibilidad antes de elegir.</p></div>
+      <div class="card"><h3>Siguiente paso</h3><p>Revisa dudas de compatibilidad antes de elegir tu paquete.</p></div>
     </div>
   </section>
 
@@ -204,18 +406,27 @@
       <h2>Empieza tu proyecto hoy</h2>
       <p>Déjame tus datos o pásate directo a WhatsApp para enviarte el resumen.</p>
       <div class="grid-3" style="text-align:left; margin-top:20px;">
-        <div class="card"><strong>Sin oficina fija</strong><p>Opera tu prospección desde celular o PC.</p></div>
-        <div class="card"><strong>Acompañamiento</strong><p>Guión simple para filtrar dudas sin presión.</p></div>
-        <div class="card"><strong>Ruta directa</strong><p>Envía el resumen por WhatsApp en un clic.</p></div>
+        <div class="card">
+          <strong>1. Cero tocar puertas</strong>
+          <p>Atracción digital en redes sociales para operar desde tu celular o PC sin perseguir conocidos.</p>
+        </div>
+        <div class="card">
+          <strong>2. Arranque con producto</strong>
+          <p>Activas tu licencia de Consultor Independiente con un paquete inicial (consumo propio o arranque) que te da tus puntos y acceso a la plataforma en tu país.</p>
+        </div>
+        <div class="card">
+          <strong>3. Acompañamiento 1 a 1</strong>
+          <p>Revisamos por WhatsApp o llamada cuál paquete básico o de arranque se ajusta a tu presupuesto antes de inscribirte.</p>
+        </div>
       </div>
       <div class="note-box" style="text-align:left;">
-        <strong>Declaración de ingresos:</strong> Los ejemplos o metas comentadas no garantizan ganancias; los resultados dependen del esfuerzo, constancia y normativas vigentes.
+        <strong>Declaración de ingresos y registro:</strong> La inscripción oficial y los montos de paquetes se revisan por WhatsApp o llamada según tu país y promociones vigentes. Los ejemplos o metas comentadas no garantizan ganancias; los resultados dependen del esfuerzo, constancia y normativas vigentes.
       </div>
       <form id="leadForm">
         <input type="text" id="nombre" placeholder="Tu nombre" required />
         <input type="text" id="pais" placeholder="País de residencia" required />
         <input type="tel" id="tel" placeholder="Número de celular (con lada)" required />
-        <button class="btn" type="submit">Enviar a WhatsApp</button>
+        <button class="btn" type="submit">Pedir resumen por WhatsApp</button>
       </form>
     </div>
   </section>
@@ -227,16 +438,16 @@
   </footer>
 
   <a class="float-call" href="tel:+523311017095">Llamar ahora</a>
-  <a class="float-wa" id="waFloat" href="https://wa.me/523311017095?text=Hola%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="float-wa" id="waFloat" href="https://wa.me/523311017095?text=Hola%20vi%20tu%20pagina%20y%20me%20interesa%20saber%20m%C3%A1s%20del%20modelo%20de%20negocio" target="_blank" rel="noopener">WhatsApp</a>
 
   <script>
-    const WA_PHONE = "523311017095"; // Cambia por tu número con código de país
+    const WA_PHONE = "523311017095";
     document.getElementById("leadForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const nombre = document.getElementById("nombre").value.trim();
       const pais = document.getElementById("pais").value.trim();
       const tel = document.getElementById("tel").value.trim();
-      const msg = encodeURIComponent(`Hola, soy ${nombre} (${pais}), mi cel es ${tel}. Quiero info.`);
+      const msg = encodeURIComponent(`Hola vi tu pagina y me interesa saber más del modelo de negocio. Soy ${nombre} (${pais}), mi cel es ${tel}.`);
       window.open(`https://wa.me/${WA_PHONE}?text=${msg}`, "_blank", "noopener");
     });
   </script>
